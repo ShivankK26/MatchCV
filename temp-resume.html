@@ -1,0 +1,262 @@
+
+    <!DOCTYPE html>
+    <html>
+    <head>
+      <meta charset="UTF-8">
+      <style>
+        body { 
+          font-family: 'Times New Roman', serif; 
+          font-size: 11pt; 
+          line-height: 1.2; 
+          margin: 0.7in; 
+          color: #000;
+          max-width: 8.5in;
+        }
+        .header { text-align: center; margin-bottom: 20px; }
+        .name { font-size: 2.2em; font-weight: bold; text-transform: uppercase; margin-bottom: 10px; }
+        .contact { font-size: 0.9em; margin-bottom: 20px; }
+        .section { margin-bottom: 15px; }
+        .section-title { 
+          font-size: 1.2em; 
+          font-weight: bold; 
+          text-transform: uppercase; 
+          border-bottom: 1px solid #000; 
+          margin-bottom: 10px; 
+          padding-bottom: 3px;
+        }
+        .item { margin-bottom: 10px; }
+        .item-header { display: flex; justify-content: space-between; margin-bottom: 5px; }
+        .item-title { font-weight: bold; }
+        .item-company { font-style: italic; }
+        .item-date { font-weight: bold; }
+        .item-description { margin-top: 5px; }
+        ul { margin: 5px 0; padding-left: 20px; }
+        li { margin-bottom: 2px; }
+      </style>
+    </head>
+    <body>
+    %-------------------------
+% Resume in Latex
+% AI Resume Generator
+% Based off of: https://github.com/sb2nov/resume
+% License : MIT
+%------------------------
+
+[letterpaper,11pt]article
+
+
+[empty]fullpage
+
+
+[usenames,dvipsnames]color
+
+
+[hidelinks]hyperref
+
+[english]babel
+
+5
+
+-3.0pt
+-1pt
+
+
+
+{} % clear all header and footer fields
+{}
+0pt
+0pt
+
+% Adjust margins
+-0.6in
+-0.5in
+1.19in
+-.7in
+1.4in
+
+
+
+
+
+0in
+
+% Sections formatting
+
+  {-4pt
+}{}0em{}[ -5pt]
+
+% Ensure that generate pdf is machine readable/ATS parsable
+=1
+
+%-------------------------
+% Custom commands
+[1]
+  <li>{</li>
+    {#1 {-2pt}
+  }
+}
+
+[4]
+    <li>{</li>
+        {#1 #2 #3 #4 {-2pt}
+  }
+}
+
+[4]
+  {-2pt<li>*1.0[t]l@{{}r}</li>
+      <strong>#1</strong> & <strong> #2</strong> <br>
+      <em>#3</em> & <em> #4</em> <br>
+    *-7pt
+}
+
+[2]
+    <li>{tabular*0.97@{{}r}</li>
+      <em>#1</em> & <em> #2</em> <br>
+    *-7pt
+}
+
+[2]
+    <li>{tabular*1.001@{{}r}</li>
+      #1 & <strong> #2</strong><br>
+    *-7pt
+}
+
+[1]{#1-4pt}
+
+${{$$}$}
+${{$$}$}
+
+<ul>[leftmargin=0.0in, label={]}
+</ul>
+<ul>
+</ul>{-5pt}
+
+%-------------------------------------------
+%%%%%%  RESUME STARTS HERE  %%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+
+%----------HEADING----------
+
+      Shivank Kapur <br> 1pt
+    delhi <br> 1pt
+     -0.1\ +918285249249 ~ :shivankkapur2004@gmail.com{-0.2\  2004@gmail.com} ~ 
+    ://https://www.linkedin.com/in/shivankkapur/{-0.2\ ://www.linkedin.com/in/shivankkapur/} ~
+    ://https://github.com/ShivankK26{-0.2\ ://github.com/ShivankK26}
+     ~ ://shivank.xyz{-0.2\ .xyz}
+    -8pt
+
+
+%-----------PROFESSIONAL SUMMARY-----------
+
+<div class="section"><div class="section-title">Professional Summary</div>
+<ul>[leftmargin=0.15in, label={}]
+    <li>{</li>
+        {{personalInfo.summary
+    }}
+</ul>
+-16pt
+
+
+%-----------EDUCATION-----------
+
+<div class="section"><div class="section-title">Education</div>
+  
+    {#each education}
+    
+      {} -- {{#if current}Present{else}{}}
+      {{degree} in {{field}}}{{location}}
+      {#if gpa}
+      
+        : {{{gpa}}}
+      
+      {/if}
+    {/each}
+  
+-16pt
+{/if}
+
+%-----------EXPERIENCE-----------
+
+<div class="section"><div class="section-title">Experience</div>
+  
+    {#each workExperience}
+    
+      gmgn.ai2025-07 -- {{#if current}Present{else}2025-12}
+      {{position}}{{location}}
+      
+        {#if description}
+        {{{description}}}
+        {/if}
+        {#each achievements}
+        {#if this}
+        {{{this}}}
+        {/if}
+        {/each}
+      
+    {/each}
+  
+-16pt
+{/if}
+
+%-----------PROJECTS-----------
+
+<div class="section"><div class="section-title">Projects</div>
+    -5pt
+    
+      {#each projects}
+      
+          <strong>{</strong> $|$ {} -- {{#if current}Present{else}{}}
+          
+            {{{description}}}
+            {#each achievements}
+            {#if this}
+            {{{this}}}
+            {/if}
+            {/each}
+            {#if url}
+             URL: {https://{{url}}{{{url}}}}
+            {/if}
+            {#if githubUrl}
+            : {https://{{githubUrl}}{{{githubUrl}}}}
+            {/if}
+          
+          -13pt
+      {/each}
+    
+-15pt
+{/if}
+
+%-----------TECHNICAL SKILLS-----------
+
+<div class="section"><div class="section-title">Technical Skills</div>
+ <ul>[leftmargin=0.15in, label={}]
+    <li>{</li>
+     {{#group skills by category}
+     <strong>technical</strong>: {{}{#unless @last}, {/unless}} <br>
+     {/group}
+    }}
+ </ul>
+ -16pt
+
+
+%-----------CERTIFICATIONS-----------
+
+<div class="section"><div class="section-title">Certifications</div>
+    
+        {#each certifications}
+        
+            {}{}
+            {}{#if credentialId} - ID: {}
+            {#if url}
+            
+                 URL: {https://{{url}}{{{url}}}}
+            
+            {/if}
+        {/each}
+    
+-16pt
+{/if}
+
+
+</body></html>
